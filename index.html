@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080c17">
+  <meta name="description" content="JARVIS  - a free voice-enabled personal assistant dashboard.">
+  <title>JARVIS  | Personal Assistant</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+   <script src="https://cdn.jsdelivr.net/npm/lipilekhika@1.0.13"></script>
+
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="JARVIS  home">
+      <span class="brand-icon">J</span>
+      <span>JARVIS <span class="accent">X</span>
+        <small>PERSONAL INTELLIGENCE</small>
+      </span>
+    </a>
+    <div class="system-status">
+      <span class="status-dot"></span>
+      SYSTEM ONLINE
+    </div>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle theme">◐</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <p class="eyebrow">WORKSPACE</p>
+      <button class="nav-item active" data-page="home">◈ <span>Overview</span></button>
+      <button class="nav-item" data-page="chat">✳ <span>Assistant</span></button>
+      <button class="nav-item" data-page="weather">☼ <span>Weather</span></button>
+      <button class="nav-item" data-page="news">▤ <span>Live news</span></button>
+      <button class="nav-item" data-page="search">⌕ <span>Web search</span></button>
+      <button class="nav-item" data-page="notes">▧ <span>Notes & tasks</span></button>
+
+      <div class="sidebar-bottom">
+        <p class="eyebrow">BUILD</p>
+        <div class="mini-status"><span class="status-dot"></span> Local version 1.0</div>
+        <p class="muted tiny">Free tools. No AI API key.</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">PERSONAL COMMAND CENTER</p>
+          <h1 id="greeting">Good day.</h1>
+          <p class="muted">Your workspace. Your commands. Your assistant.</p>
+        </div>
+        <div class="date-box">
+          <span id="clock">--:--:--</span>
+          <span id="dateLabel" class="muted">Loading date...</span>
+        </div>
+      </section>
+
+      <section class="hero panel">
+        <div class="hero-copy">
+          <span class="pill"><span class="status-dot"></span> CORE ACTIVE</span>
+          <h2>How can I help<br>you <span class="accent">today?</span></h2>
+          <p class="muted">Ask a question or give a command. JARVIS  can access connected public data tools without an AI API key.</p>
+          <button class="primary-btn" id="focusChat">✳ Talk to JARVIS <span>↗</span></button>
+        </div>
+
+        <div class="core-wrap" aria-label="Animated assistant core">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="orbit orbit-three"></div>
+          <div class="core">
+            <div class="core-inner">J<span>X</span></div>
+          </div>
+          <div class="core-caption">JX / READY</div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card panel">
+          <span class="stat-icon">◷</span>
+          <p class="muted">Local time</p>
+          <h3 id="timeStat">--:--</h3>
+          <small>From your device</small>
+        </article>
+        <article class="stat-card panel">
+          <span class="stat-icon">☼</span>
+          <p class="muted">Weather</p>
+          <h3 id="weatherStat">Not loaded</h3>
+          <small id="weatherHint">Search a city</small>
+        </article>
+        <article class="stat-card panel">
+          <span class="stat-icon">▤</span>
+          <p class="muted">News feed</p>
+          <h3 id="newsStat">Not loaded</h3>
+          <small>Live source connection</small>
+        </article>
+        <article class="stat-card panel">
+          <span class="stat-icon">✓</span>
+          <p class="muted">Your tasks</p>
+          <h3 id="taskStat">0 pending</h3>
+          <small>Saved in this browser</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel command-panel" id="chatPanel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">INTERFACE</p>
+              <h3>Talk to JARVIS</h3>
+            </div>
+            <span class="live-label">READY</span>
+          </div>
+
+          <div id="chatLog" class="chat-log" aria-live="polite">
+            <div class="message assistant-message">
+              <span class="avatar">JX</span>
+              <div><b>JARVIS </b><p>Systems ready. Try “weather in Delhi”, “latest technology news”, “search Python courses” or “what time is it?”</p></div>
+            </div>
+          </div>
+
+          <form id="chatForm" class="chat-form">
+            <input id="chatInput" autocomplete="off" placeholder="Type a command..." aria-label="Type a command">
+            <button type="button" id="micBtn" class="icon-btn" title="Voice input" aria-label="Voice input">🎙</button>
+            <button class="send-btn" type="submit" aria-label="Send message">➤</button>
+          </form>
+           <div class="voice-output-control">
+  <label for="voiceOutputToggle">
+    <input type="checkbox" id="voiceOutputToggle">
+    🔊 Voice Output
+  </label>
+</div>
+
+
+
+
+
+          <div class="quick-actions">
+            <button data-command="weather in Delhi">Weather</button>
+            <button data-command="latest technology news">Technology news</button>
+            <button data-command="search free programming courses">Search courses</button>
+          </div>
+        </article>
+
+        <article class="panel feed-panel">
+          <div class="section-heading">
+            <div><p class="eyebrow">WORLD FEED</p><h3>Latest headlines</h3></div>
+            <button id="refreshNews" class="text-btn">Refresh ↻</button>
+          </div>
+          <p id="newsMessage" class="muted small">Connect to a public news feed to load current headlines.</p>
+          <div id="newsList" class="news-list"></div>
+        </article>
+      </section>
+
+      <section class="panel tool-panel">
+        <div class="section-heading">
+          <div><p class="eyebrow">CAPABILITIES</p><h3>Connected tools</h3></div>
+        </div>
+        <div class="tool-grid">
+          <button class="tool-card" data-page="weather"><span>☼</span><b>Weather</b><small>Live forecast</small></button>
+          <button class="tool-card" data-page="news"><span>▤</span><b>News</b><small>Public feeds</small></button>
+          <button class="tool-card" data-page="search"><span>⌕</span><b>Web search</b><small>Search the web</small></button>
+          <button class="tool-card" data-page="notes"><span>▧</span><b>Notes</b><small>Local storage</small></button>
+        </div>
+      </section>
+      
+<!-- TEAM AURA - THE MINDS BEHIND JARVIS -->
+<section class="panel team-panel">
+
+  <div class="team-header">
+    <span class="team-badge">TEAM AURA</span>
+    <h2>THE MINDS BEHIND <span>JARVIS</span></h2>
+    <p>Designed, developed and integrated by Team AURA.</p>
+  </div>
+
+  <div class="team-grid">
+
+    <!-- TEAM LEADER -->
+    <div class="team-card team-leader">
+      <span class="leader-label">TEAM LEADER</span>
+      <div class="team-avatar">NS</div>
+      <h3>Nishant Singh</h3>
+      <small>PROJECT TEAM LEADER</small>
+      <p>Leading the development, coding and integration of JARVIS.</p>
+    </div>
+
+    <!-- TEAM MEMBERS -->
+    <div class="team-card">
+      <div class="team-avatar">SP</div>
+      <h3>Shivam Pal</h3>
+      <small>TEAM MEMBER</small>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">A</div>
+      <h3>Anurag</h3>
+      <small>TEAM MEMBER</small>
+    </div>
+
+    <div class="team-card">
+      <div class="team-avatar">A</div>
+      <h3>Anuj</h3>
+      <small>TEAM MEMBER</small>
+    </div>
+
+  </div>
+
+  <div class="team-message">
+    Together, we turned an idea into <span>JARVIS.</span>
+  </div>
+
+  <div class="team-footer">
+    <span>HRIT UNIVERSITY, GHAZIABAD</span>
+    <span>B.Tech – Computer Science & Engineering</span>
+    <span>TEAM AURA © 2026</span>
+  </div>
+
+</section>
+
+      
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <section class="panel feature-panel" id="featurePanel" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow" id="featureEyebrow">TOOLS</p><h3 id="featureTitle">Tools</h3></div>
+          <button id="backHome" class="text-btn">← Overview</button>
+        </div>
+        <div id="featureContent"></div>
+      </section>
+
+      <footer>
+        <span>JARVIS  <span class="accent">v1.0</span></span>
+        <span>Built from scratch · No AI API key</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
