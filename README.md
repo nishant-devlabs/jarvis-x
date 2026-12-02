@@ -189,13 +189,7 @@ JARVIS was developed as a collaborative academic project by a team of four membe
 - Worked on the dashboard, UI design, and productivity features.
 - Managed project development and integration.
 
-### Team Contributions
 
-- **Project Ideation:** Initial concept and project idea.
-- **Voice Technology Research:** Research and references for voice input and output functionality.
-- **Project Development:** Collaborative academic project work.
-
-*Individual team member names and contributions should be added and verified before publication.*
 
 ## 🎓 Project Information
 
