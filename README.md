@@ -51,37 +51,37 @@ The project explores frontend development, JavaScript-based functionality, API i
 
 The central workspace provides access to the assistant, weather, news, web search, notes, and tasks.
 
-![JARVIS Dashboard](docs/screenshots/dashboard.png)
+![JARVIS Dashboard](docs/screenshots/Dashboard.png)
 
 ### 2. Voice Assistant Interface
 
 Interactive chat interface with voice input, text commands, and speech output.
 
-![JARVIS Assistant](docs/screenshots/assistant.png)
+![JARVIS Assistant](docs/screenshots/Assistant.png)
 
 ### 3. Live Weather
 
 Displays weather conditions, temperature, humidity, wind speed, and forecast information.
 
-![JARVIS Weather](docs/screenshots/weather.png)
+![JARVIS Weather](docs/screenshots/Weather.png)
 
 ### 4. Live News
 
 Displays recent headlines through publicly available RSS feeds.
 
-![JARVIS News](docs/screenshots/news.png)
+![JARVIS News](docs/screenshots/News.png)
 
 ### 5. Notes and Task Management
 
 A simple productivity section for storing notes and managing daily tasks.
 
-![JARVIS Notes and Tasks](docs/screenshots/notes-tasks.png)
+![JARVIS Notes and Tasks](docs/screenshots/Notes.png)
 
 ### 6. Assistant Responses
 
 Demonstrates the assistant's text-based question and response interface.
 
-![JARVIS Chat Responses](docs/screenshots/chat-responses.png)
+![JARVIS Chat Responses](docs/screenshots/Chat.png)
 
 ## 🛠️ Technologies Used
 
